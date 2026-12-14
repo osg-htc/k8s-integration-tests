@@ -6,7 +6,7 @@ ARG PELICAN_CLIENT_IMAGE="hub.osg-htc.org/pelican_platform/client:latest"
 FROM ${PELICAN_CLIENT_IMAGE} AS pelican-client
 
 FROM alpine:3
-COPY --from=pelican-client /usr/bin/pelican /usr/local/bin/pelican
+COPY --from=pelican-client /bin/pelican /usr/local/bin/pelican
 
 # Regular user account so that files written by the test suite aren't owned by root.
 RUN adduser -D -u 1001 pelican
